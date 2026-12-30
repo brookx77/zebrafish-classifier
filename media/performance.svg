@@ -1,85 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="508" viewBox="0 0 1120 508" role="img" aria-labelledby="title desc">
-  <title id="title">Rare-cell F1 varied from 0.314 to 0.918 across four development studies</title>
-  <desc id="desc">DanioType v0.24 compact retrospective study results, ordered by rare macro F1. Sur scored 81.87% accuracy, 0.9176 rare F1 and assigned 1 of 200 controls. Farnsworth scored 89.37%, 0.9138 and assigned 379 of 910. Kukreja scored 85.32%, 0.7992 and assigned 27 of 707. Zebrahub scored 85.16%, 0.3137 and assigned 222 of 1,043. Control assignments are errors.</desc>
-  <rect x="1" y="1" width="1118" height="506" rx="18" fill="#fafbf8" stroke="#d8e1dc" stroke-width="2"/>
-  <g font-family="Arial, Helvetica, sans-serif" fill="#152e35">
-    <circle cx="44" cy="37" r="5.5" fill="#086859"/>
-    <g font-size="16" font-weight="bold" letter-spacing="1.35" fill="#086859">
-      <text x="62" y="43">v0.24 COMPACT</text>
-      <text x="1081" y="43" text-anchor="end">RETROSPECTIVE BENCHMARK</text>
-    </g>
-    <text x="38" y="90" font-family="Georgia, 'Times New Roman', serif" font-size="38">Rare-cell F1 varied from 0.314 to 0.918 across studies</text>
-    <path stroke="#cfdbd6" d="M39 112H1081 M39 447H1081"/>
-    <g font-size="20" font-weight="bold">
-      <text x="39" y="145">Held-out study</text>
-      <text x="300" y="145" text-anchor="end">Accuracy</text>
-      <text x="355" y="145" fill="#086859">Rare-cell F1 ↑</text>
-      <text x="765" y="145" fill="#93430d">Controls assigned ↓</text>
-    </g>
-    <g font-size="16" fill="#52666a">
-      <text x="39" y="171">Supported cells</text>
-      <text x="300" y="171" text-anchor="end">Exact calls</text>
-      <text x="355" y="171">0</text>
-      <text x="490" y="171" text-anchor="middle">0.5</text>
-      <text x="625" y="171" text-anchor="end">1</text>
-      <text x="765" y="171">0%</text>
-      <text x="872" y="171" text-anchor="middle">25%</text>
-      <text x="979" y="171" text-anchor="end">50%</text>
-    </g>
-    <g fill="none">
-      <path stroke="#d8e1dc" stroke-dasharray="3 4" d="M490 183V432 M872 183V432"/>
-      <path stroke="#e1e8e4" stroke-width="11" d="M355 214h270 M355 279h270 M355 344h270 M355 409h270 M765 214h214 M765 279h214 M765 344h214 M765 409h214"/>
-      <path stroke="#dfe6e2" d="M39 247H1081 M39 312H1081 M39 377H1081"/>
-    </g>
-    <!-- Rare F1 uses 270 units per 1.0. Control rates use 214 units per 50 percentage points. -->
-    <g fill="#086859">
-      <rect x="355" y="206" width="247.765" height="16"/>
-      <rect x="355" y="271" width="246.713" height="16"/>
-      <rect x="355" y="336" width="215.774" height="16"/>
-      <rect x="355" y="401" width="84.696" height="16"/>
-    </g>
-    <g fill="#b75d22">
-      <rect x="765" y="206" width="2.140" height="16"/>
-      <rect x="765" y="271" width="178.255" height="16"/>
-      <rect x="765" y="336" width="16.345" height="16"/>
-      <rect x="765" y="401" width="91.099" height="16"/>
-    </g>
-    <g font-size="22" font-weight="bold">
-      <text x="39" y="212">Sur</text>
-      <text x="39" y="277">Farnsworth</text>
-      <text x="39" y="342">Kukreja</text>
-      <text x="39" y="407">Zebrahub</text>
-    </g>
-    <g font-size="16" fill="#52666a">
-      <text x="39" y="233">982 cells</text>
-      <text x="39" y="298">5,156 cells</text>
-      <text x="39" y="363">3,877 cells</text>
-      <text x="39" y="428">1,995 cells</text>
-    </g>
-    <g font-size="22" style="font-variant-numeric:tabular-nums">
-      <text text-anchor="end" x="300" y="221">81.87%</text>
-      <text text-anchor="end" x="300" y="286">89.37%</text>
-      <text text-anchor="end" x="300" y="351">85.32%</text>
-      <text text-anchor="end" x="300" y="416">85.16%</text>
-      <g fill="#086859" font-weight="bold">
-        <text text-anchor="end" x="715" y="221">0.9176</text>
-        <text text-anchor="end" x="715" y="286">0.9138</text>
-        <text text-anchor="end" x="715" y="351">0.7992</text>
-        <text text-anchor="end" x="715" y="416">0.3137</text>
-      </g>
-      <g fill="#93430d" font-weight="bold">
-        <text text-anchor="end" x="1081" y="212">0.50%</text>
-        <text text-anchor="end" x="1081" y="277">41.65%</text>
-        <text text-anchor="end" x="1081" y="342">3.82%</text>
-        <text text-anchor="end" x="1081" y="407">21.28%</text>
-      </g>
-      <g font-size="16" fill="#52666a">
-        <text text-anchor="end" x="1081" y="233">1 / 200</text>
-        <text text-anchor="end" x="1081" y="298">379 / 910</text>
-        <text text-anchor="end" x="1081" y="363">27 / 707</text>
-        <text text-anchor="end" x="1081" y="428">222 / 1,043</text>
-      </g>
-    </g>
-    <text x="39" y="483" font-size="18" fill="#40565a">Controls belong to unsupported types. A type or family prediction on one of these cells counts as an error.</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="594" viewBox="0 0 1120 594" role="img" aria-labelledby="title desc">
+<title id="title">DanioType Compact v0.24 and v0.29 across four development studies</title>
+<desc id="desc">Supported accuracy rose in each study. Each sequence compares v0.24 Compact with v0.29 Compact. Sur accuracy 81.87% to 86.35%, rare-cell F1 0.9176 to 0.9272, unfamiliar assignments 0.50% to 0.50%. Farnsworth accuracy 89.37% to 93.23%, rare-cell F1 0.9138 to 0.9232, unfamiliar assignments 41.65% to 9.12%. Kukreja accuracy 85.32% to 88.91%, rare-cell F1 0.7992 to 0.8265, unfamiliar assignments 3.82% to 3.25%. Zebrahub accuracy 85.16% to 86.27%, rare-cell F1 0.3137 to 0.3139, unfamiliar assignments 21.28% to 20.42%.</desc>
+<rect x="1" y="1" width="1118" height="592" rx="18" fill="#fafbf8" stroke="#d8e1dc" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#152e35" style="font-variant-numeric:tabular-nums">
+<circle cx="44" cy="35" r="5.5" fill="#086859"/>
+<text x="61" y="41" font-size="16" fill="#086859" font-weight="bold" text-anchor="start" letter-spacing="1.35">DANIOTYPE COMPACT</text>
+<text x="1081" y="41" font-size="16" fill="#086859" font-weight="bold" text-anchor="end" letter-spacing="1.35">RETROSPECTIVE BENCHMARK</text>
+<text x="38" y="89" font-size="38" fill="#152e35" font-weight="normal" text-anchor="start" font-family="Georgia, Times New Roman, serif">Accuracy improved across all four development studies</text>
+<rect x="39" y="116" width="27.000" height="8" fill="#96a8a7"/>
+<text x="76" y="126" font-size="18" fill="#52666a" font-weight="normal" text-anchor="start" >v0.24 Compact</text>
+<rect x="243" y="112" width="27.000" height="13" fill="#086859"/>
+<rect x="270" y="112" width="27.000" height="13" fill="#994909"/>
+<text x="307" y="126" font-size="18" fill="#152e35" font-weight="bold" text-anchor="start" >v0.29 Compact</text>
+<text x="1081" y="126" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >Each study was excluded from its own fit.</text>
+<path stroke="#d8e1dc" d="M39 149H1081"/>
+<text x="39" y="183" font-size="21" fill="#152e35" font-weight="bold" text-anchor="start" >Held-out study</text>
+<text x="238" y="183" font-size="21" fill="#086859" font-weight="bold" text-anchor="start" >Accuracy ↑</text>
+<text x="534" y="183" font-size="21" fill="#086859" font-weight="bold" text-anchor="start" >Rare-cell F1 ↑</text>
+<text x="825" y="183" font-size="21" fill="#994909" font-weight="bold" text-anchor="start" >Unfamiliar assigned ↓</text>
+<text x="39" y="207" font-size="16" fill="#52666a" font-weight="normal" text-anchor="start" >Supported cells</text>
+<text x="238" y="207" font-size="15" fill="#52666a" font-weight="normal" text-anchor="start" >0%</text>
+<text x="391" y="207" font-size="15" fill="#52666a" font-weight="normal" text-anchor="end" >100%</text>
+<text x="534" y="207" font-size="15" fill="#52666a" font-weight="normal" text-anchor="start" >0</text>
+<text x="687" y="207" font-size="15" fill="#52666a" font-weight="normal" text-anchor="end" >1</text>
+<text x="825" y="207" font-size="15" fill="#52666a" font-weight="normal" text-anchor="start" >0%</text>
+<text x="978" y="207" font-size="15" fill="#52666a" font-weight="normal" text-anchor="end" >50%</text>
+<text x="39" y="249" font-size="22" fill="#152e35" font-weight="bold" text-anchor="start" >Sur</text>
+<text x="39" y="273" font-size="16" fill="#52666a" font-weight="normal" text-anchor="start" >982 cells</text>
+<rect x="238" y="234" width="153.000" height="8" fill="#e6ece8"/>
+<rect x="238" y="234" width="125.267" height="8" fill="#96a8a7"/>
+<text x="490" y="244" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >81.87%</text>
+<rect x="238" y="258" width="153.000" height="14" fill="#e6ece8"/>
+<rect x="238" y="258" width="132.122" height="14" fill="#086859"/>
+<text x="490" y="272" font-size="21" fill="#086859" font-weight="bold" text-anchor="end" >86.35%</text>
+<rect x="534" y="234" width="153.000" height="8" fill="#e6ece8"/>
+<rect x="534" y="234" width="140.400" height="8" fill="#96a8a7"/>
+<text x="781" y="244" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >0.9176</text>
+<rect x="534" y="258" width="153.000" height="14" fill="#e6ece8"/>
+<rect x="534" y="258" width="141.869" height="14" fill="#086859"/>
+<text x="781" y="272" font-size="21" fill="#086859" font-weight="bold" text-anchor="end" >0.9272</text>
+<rect x="825" y="234" width="153.000" height="8" fill="#e6ece8"/>
+<rect x="825" y="234" width="1.530" height="8" fill="#96a8a7"/>
+<text x="1082" y="244" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >0.50%</text>
+<rect x="825" y="258" width="153.000" height="14" fill="#e6ece8"/>
+<rect x="825" y="258" width="1.530" height="14" fill="#994909"/>
+<text x="1082" y="272" font-size="21" fill="#994909" font-weight="bold" text-anchor="end" >0.50%</text>
+<path stroke="#d8e1dc" d="M39 290H1081"/>
+<text x="39" y="326" font-size="22" fill="#152e35" font-weight="bold" text-anchor="start" >Farnsworth</text>
+<text x="39" y="350" font-size="16" fill="#52666a" font-weight="normal" text-anchor="start" >5,156 cells</text>
+<rect x="238" y="311" width="153.000" height="8" fill="#e6ece8"/>
+<rect x="238" y="311" width="136.739" height="8" fill="#96a8a7"/>
+<text x="490" y="321" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >89.37%</text>
+<rect x="238" y="335" width="153.000" height="14" fill="#e6ece8"/>
+<rect x="238" y="335" width="142.644" height="14" fill="#086859"/>
+<text x="490" y="349" font-size="21" fill="#086859" font-weight="bold" text-anchor="end" >93.23%</text>
+<rect x="534" y="311" width="153.000" height="8" fill="#e6ece8"/>
+<rect x="534" y="311" width="139.804" height="8" fill="#96a8a7"/>
+<text x="781" y="321" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >0.9138</text>
+<rect x="534" y="335" width="153.000" height="14" fill="#e6ece8"/>
+<rect x="534" y="335" width="141.250" height="14" fill="#086859"/>
+<text x="781" y="349" font-size="21" fill="#086859" font-weight="bold" text-anchor="end" >0.9232</text>
+<rect x="825" y="311" width="153.000" height="8" fill="#e6ece8"/>
+<rect x="825" y="311" width="127.444" height="8" fill="#96a8a7"/>
+<text x="1082" y="321" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >41.65%</text>
+<rect x="825" y="335" width="153.000" height="14" fill="#e6ece8"/>
+<rect x="825" y="335" width="27.910" height="14" fill="#994909"/>
+<text x="1082" y="349" font-size="21" fill="#994909" font-weight="bold" text-anchor="end" >9.12%</text>
+<path stroke="#d8e1dc" d="M39 367H1081"/>
+<text x="39" y="403" font-size="22" fill="#152e35" font-weight="bold" text-anchor="start" >Kukreja</text>
+<text x="39" y="427" font-size="16" fill="#52666a" font-weight="normal" text-anchor="start" >3,877 cells</text>
+<rect x="238" y="388" width="153.000" height="8" fill="#e6ece8"/>
+<rect x="238" y="388" width="130.545" height="8" fill="#96a8a7"/>
+<text x="490" y="398" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >85.32%</text>
+<rect x="238" y="412" width="153.000" height="14" fill="#e6ece8"/>
+<rect x="238" y="412" width="136.031" height="14" fill="#086859"/>
+<text x="490" y="426" font-size="21" fill="#086859" font-weight="bold" text-anchor="end" >88.91%</text>
+<rect x="534" y="388" width="153.000" height="8" fill="#e6ece8"/>
+<rect x="534" y="388" width="122.272" height="8" fill="#96a8a7"/>
+<text x="781" y="398" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >0.7992</text>
+<rect x="534" y="412" width="153.000" height="14" fill="#e6ece8"/>
+<rect x="534" y="412" width="126.453" height="14" fill="#086859"/>
+<text x="781" y="426" font-size="21" fill="#086859" font-weight="bold" text-anchor="end" >0.8265</text>
+<rect x="825" y="388" width="153.000" height="8" fill="#e6ece8"/>
+<rect x="825" y="388" width="11.686" height="8" fill="#96a8a7"/>
+<text x="1082" y="398" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >3.82%</text>
+<rect x="825" y="412" width="153.000" height="14" fill="#e6ece8"/>
+<rect x="825" y="412" width="9.955" height="14" fill="#994909"/>
+<text x="1082" y="426" font-size="21" fill="#994909" font-weight="bold" text-anchor="end" >3.25%</text>
+<path stroke="#d8e1dc" d="M39 444H1081"/>
+<text x="39" y="480" font-size="22" fill="#152e35" font-weight="bold" text-anchor="start" >Zebrahub</text>
+<text x="39" y="504" font-size="16" fill="#52666a" font-weight="normal" text-anchor="start" >1,995 cells</text>
+<rect x="238" y="465" width="153.000" height="8" fill="#e6ece8"/>
+<rect x="238" y="465" width="130.299" height="8" fill="#96a8a7"/>
+<text x="490" y="475" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >85.16%</text>
+<rect x="238" y="489" width="153.000" height="14" fill="#e6ece8"/>
+<rect x="238" y="489" width="131.986" height="14" fill="#086859"/>
+<text x="490" y="503" font-size="21" fill="#086859" font-weight="bold" text-anchor="end" >86.27%</text>
+<rect x="534" y="465" width="153.000" height="8" fill="#e6ece8"/>
+<rect x="534" y="465" width="47.994" height="8" fill="#96a8a7"/>
+<text x="781" y="475" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >0.3137</text>
+<rect x="534" y="489" width="153.000" height="14" fill="#e6ece8"/>
+<rect x="534" y="489" width="48.033" height="14" fill="#086859"/>
+<text x="781" y="503" font-size="21" fill="#086859" font-weight="bold" text-anchor="end" >0.3139</text>
+<rect x="825" y="465" width="153.000" height="8" fill="#e6ece8"/>
+<rect x="825" y="465" width="65.131" height="8" fill="#96a8a7"/>
+<text x="1082" y="475" font-size="17" fill="#52666a" font-weight="normal" text-anchor="end" >21.28%</text>
+<rect x="825" y="489" width="153.000" height="14" fill="#e6ece8"/>
+<rect x="825" y="489" width="62.491" height="14" fill="#994909"/>
+<text x="1082" y="503" font-size="21" fill="#994909" font-weight="bold" text-anchor="end" >20.42%</text>
+<path stroke="#d8e1dc" d="M39 522H1081"/>
+<text x="39" y="550" font-size="18" fill="#152e35" font-weight="bold" text-anchor="start" >Zebrahub remained the hardest study.</text>
+<text x="39" y="574" font-size="18" fill="#52666a" font-weight="normal" text-anchor="start" >Rare-cell F1 stayed near 0.314. The model assigned a type or family to 213 of 1,043 unfamiliar cells.</text>
+</g></svg>

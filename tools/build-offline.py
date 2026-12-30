@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 
 NAME = "DanioType-Offline-Web"
-DOWNLOADS = ("DanioType-Python-024.zip", "starter-10x.zip", "survey-10x.zip", "DanioType-v0.29-Source.zip")
+DOWNLOADS = ("DanioType-Python-024.zip", "starter-10x.zip", "survey-10x.zip", "DanioType-v0.29-Source.zip", "genes-029.txt", "DanioType-CLI-029.zip")
 
 
 def render(docs):
@@ -38,8 +38,9 @@ def render(docs):
     html = html.replace(css_tag, f"<style>\n{style}\n</style>")
 
     data = {
-        "worker": "\n;\n".join(source(path) for path in ("engine.js", "matrix.js", "worker.js")),
+        "worker": "\n;\n".join(source(path) for path in ("engine.js", "matrix.js", "bundles.js", "core.js", "specialists.js", "compact.js", "worker.js")),
         "model": encoded("assets/model.bin"),
+        "extra": encoded("assets/compact029.bin"),
         "fixtures": {key: json.loads(source(f"examples/{key}.json")) for key in ("starter", "survey")},
     }
     # The HTML parser processes script end tags even inside JavaScript strings.

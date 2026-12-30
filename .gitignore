@@ -12,3 +12,6 @@ __pycache__/
 !classifier/example/*.csv
 !classifier/example/*.tsv
 !research/per-type.csv
+
+!research/by-study.csv
+!research/by-type.csv

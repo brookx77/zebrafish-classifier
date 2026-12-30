@@ -37,6 +37,36 @@ document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{
   if(e.target===d && (e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom)) d.close();
 });
 
+
+// The selected version controls both examples, local files and the benchmark.
+const selected = () => document.querySelector('input[name="model"]:checked').value;
+const benchmark = {
+  '029': [['90.12%', '0.8314', '0.7477', '11.19%'], '10,823', '320',
+    ['86.35%', '0.8895', '0.9272', '1 / 200'], ['93.23%', '0.9327', '0.9232', '83 / 910'],
+    ['88.91%', '0.8589', '0.8265', '23 / 707'], ['86.27%', '0.6443', '0.3139', '213 / 1,043']],
+  '024': [['86.75%', '0.8116', '0.7361', '21.99%'], '10,419', '629',
+    ['81.87%', '0.8620', '0.9176', '1 / 200'], ['89.37%', '0.9100', '0.9138', '379 / 910'],
+    ['85.32%', '0.8340', '0.7992', '27 / 707'], ['85.16%', '0.6404', '0.3137', '222 / 1,043']]
+};
+function updateVersion() {
+  const newer=selected()==='029';
+  const [scores,correct,unfamiliar,...studies]=benchmark[selected()];
+  $('requires').querySelector('span').textContent=newer?'Requires 947 measured genes':'Requires at least 837 of 881 core genes';
+  $('gene-list').hidden=!newer;
+  $('changed').hidden=!newer;
+  $('bench-title').textContent='Four development studies · '+(newer?'v0.29':'v0.24')+' Compact';
+  document.querySelectorAll('.numbers b').forEach((el,i)=>el.textContent=scores[i]);
+  $('study-rows').replaceChildren(...['Sur','Farnsworth','Kukreja','Lange / Zebrahub'].map((name,i)=>{
+    const tr=item('tr');
+    for (const value of [name,...studies[i]]) tr.append(item('td',value));
+    return tr;
+  }));
+  $('counts-note').textContent=correct+' of 12,010 supported labels matched. On 2,860 unfamiliar controls, '+unfamiliar+' received an exact type or group.';
+  problem();
+}
+document.querySelectorAll('input[name="model"]').forEach(el=>el.onchange=updateVersion);
+updateVersion();
+
 let files={}, rows=[], headers=[], filtered=[], page=0, worker, workerUrl, sample, custom, exported;
 const pageSize=10;
 function problem(message='') {
@@ -133,7 +163,7 @@ function run(example) {
         summary(data,example);
       }
     };
-    worker.postMessage({sample,example,files:custom?files:{},model:offline?.model,fixture:offline?.fixtures[example]});
+    worker.postMessage({sample,example,version:selected(),extra:selected()==='029'?offline?.extra:undefined,files:custom?files:{},model:offline?.model,fixture:offline?.fixtures[example]});
   } catch { fail('Unable to run the browser worker. Try the Python download or a different browser.') }
 }
 $('run').onclick=()=>run(null);
@@ -149,10 +179,12 @@ const call = row => row.compact_label ? human(row.compact_label) : row.compact_f
 const flag = row => Number(row.review_needed)===1;
 function summary({matches,hasMarkers},example) {
   $('source-name').textContent=custom?'Your data · '+sample:'Synthetic example · '+(example==='starter'?'Quick start':'Cell type panel');
+  const newer=rows[0].version==='0.29-compact';
+  $('source-name').textContent+=' · '+(newer?'v0.29':'v0.24')+' Compact';
   const assigned=rows.filter(r=>r.compact_label).length;
   const low=rows.filter(r=>r.compact_status==='low_quality').length;
   const checks=rows.filter(r=>r.review_needed!=='').length;
-  const stats=[[format(rows.length),'Cells analyzed'],[format(assigned),'Specific predictions'],[checks?format(rows.filter(flag).length):'—','Review flags'],[matches+' / 881','Core genes matched']];
+  const stats=[[format(rows.length),'Cells analyzed'],[format(assigned),'Specific predictions'],[checks?format(rows.filter(flag).length):'—','Review flags'],[matches+(newer?' / 947':' / 881'),'Panel genes matched']];
   $('stats').replaceChildren(...stats.map(([value,label])=>{
     const box=item('div'); box.append(item('b',value),item('span',label)); return box;
   }));
@@ -170,7 +202,7 @@ function filter() {
   const query=$('search').value.toLowerCase().trim().replaceAll('_',' ');
   const category=$('category').value;
   filtered=rows.filter(r=>{
-    if(category==='flag'?!flag(r):category==='other'?!!r.compact_label:category&&r.compact_status!==category) return false;
+    if(category==='changed'?!r.changed_from_v024:category==='flag'?!flag(r):category==='other'?!!r.compact_label:category&&r.compact_status!==category) return false;
     return !query || r.barcode.toLowerCase().includes($('search').value.toLowerCase().trim()) || call(r).toLowerCase().includes(query);
   });
   page=0; render();
@@ -204,12 +236,14 @@ function details(r) {
   const dl=item('dl');
   const info=$('cell-info');
   info.replaceChildren(dl);
-  for(const [term,value] of [['Prediction',call(r)],['Group',human(r.compact_family)],['Decision',human(r.compact_status)],['Baseline (v0.14)',human(r.v014_label||r.v014_family||r.v014_status)],['Detected genes',format(r.detected_genes)],['Total counts',format(r.total_counts)],['Specialist panel',human(r.panel)],['Hatching-gland panel',human(r.hatching_panel)]]) {
+  for(const [term,value] of [['Prediction',call(r)],['Group',human(r.compact_family)],['Decision',human(r.compact_status)],...('v024_status' in r ? [['v0.24 Compact',human(r.v024_label||r.v024_family||r.v024_status)],['Last specialist step',human(r.action)]] : []),['Baseline (v0.14)',human(r.v014_label||r.v014_family||r.v014_status)],['Detected genes',format(r.detected_genes)],['Total counts',format(r.total_counts)],['Specialist panel',human(r.panel)],['Hatching-gland panel',human(r.hatching_panel)]]) {
     const div=item('div'); div.append(item('dt',term),item('dd',value)); dl.append(div);
   }
   const flags={skin_recovered:'Epidermal specialist supplied a prediction.',pigment_recovered:'Pigment specialist supplied a prediction.',immune_withheld:'Immune specialist withheld a neutrophil call.',ear_review:'Check for possible inner-ear identity.',pigment_review:'Check pigment identity.',pigment_crest_review:'Compare pigment and neural crest evidence.',notochord_review:'Compare notochord and muscle evidence.',additional_skin_review:'Check for epidermal identity.',hatching_review:'Inspect hatching-gland markers.',hatching_deferred:'Hatching-gland evidence caused a neural progenitor call to be withheld.'};
   const notes=Object.entries(flags).filter(([k])=>Number(r[k])===1);
+  if(r.changed_from_v024) info.append(item('p','The prediction, group or decision status changed from v0.24 Compact. Review the expression data.'));
   if(notes.length) {
+    if(r.action) info.append(item('p','Earlier checks from the v0.24 stage'));
     const list=item('ul');
     for(const [,note] of notes) list.append(item('li',note));
     info.append(list);
@@ -223,7 +257,7 @@ $('export').onclick=()=>{
   for(const row of rows) chunks.push(headers.map(k=>escape(row[k])).join(',')+'\r\n');
   const link=item('a');
   link.href=URL.createObjectURL(new Blob(chunks,{type:'text/csv;charset=utf-8'}));
-  link.download='DanioType-'+sample+'-predictions.csv';
+  link.download='DanioType-'+rows[0].version+'-'+sample+'-predictions.csv';
   document.body.append(link); link.click(); link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
   exported=true;
