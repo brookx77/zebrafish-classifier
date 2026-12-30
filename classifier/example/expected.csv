@@ -1,0 +1,6 @@
+sample_id,barcode,version,detected_genes,total_counts,matched_genes,panel,hatching_panel,v014_family,v014_label,v014_status,compact_family,compact_label,compact_status,skin_recovered,pigment_recovered,immune_withheld,ear_review,pigment_review,pigment_crest_review,notochord_review,additional_skin_review,review_needed,hatching_review,hatching_deferred
+synthetic,DEMO-1,0.24-compact,658,10000,881,measured,measured,epidermal,epidermal_cell,assigned,epidermal,epidermal_cell,assigned,0,0,0,0,0,0,0,0,0,0,0
+synthetic,DEMO-2,0.24-compact,600,10000,881,measured,measured,muscle,muscle,assigned,muscle,muscle,assigned,0,0,0,0,0,0,0,0,0,0,0
+synthetic,DEMO-3,0.24-compact,668,10000,881,measured,measured,pigment_related,pigment_cell,assigned,pigment_related,pigment_cell,assigned,0,0,0,0,1,0,0,0,1,0,0
+synthetic,DEMO-4,0.24-compact,571,10000,881,measured,measured,neural,neural_progenitor,assigned,,,unresolved,0,0,0,0,0,0,0,0,1,1,1
+synthetic,DEMO-5,0.24-compact,25,25,881,low_quality,unavailable,,,low_quality,,,low_quality,,,,,,,,,,,

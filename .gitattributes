@@ -1,0 +1,7 @@
+classifier/example/* -text
+classifier/hill.py -text
+classifier/README.md -text
+classifier/SHA256SUMS -text
+*.zip binary
+*.bin binary
+classifier/example/expected.csv whitespace=cr-at-eol

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="508" viewBox="0 0 1120 508" role="img" aria-labelledby="title desc">
+  <title id="title">Rare-cell F1 varied from 0.314 to 0.918 across four development studies</title>
+  <desc id="desc">Hill Research v0.24 compact retrospective study results, ordered by rare macro F1. Sur scored 81.87% accuracy, 0.9176 rare F1 and assigned 1 of 200 controls. Farnsworth scored 89.37%, 0.9138 and assigned 379 of 910. Kukreja scored 85.32%, 0.7992 and assigned 27 of 707. Zebrahub scored 85.16%, 0.3137 and assigned 222 of 1,043. Control assignments are errors.</desc>
+  <rect x="1" y="1" width="1118" height="506" rx="18" fill="#fafbf8" stroke="#d8e1dc" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#152e35">
+    <circle cx="44" cy="37" r="5.5" fill="#086859"/>
+    <g font-size="16" font-weight="bold" letter-spacing="1.35" fill="#086859">
+      <text x="62" y="43">v0.24 COMPACT</text>
+      <text x="1081" y="43" text-anchor="end">RETROSPECTIVE BENCHMARK</text>
+    </g>
+    <text x="38" y="90" font-family="Georgia, 'Times New Roman', serif" font-size="38">Rare-cell F1 varied from 0.314 to 0.918 across studies</text>
+    <path stroke="#cfdbd6" d="M39 112H1081 M39 447H1081"/>
+    <g font-size="20" font-weight="bold">
+      <text x="39" y="145">Held-out study</text>
+      <text x="300" y="145" text-anchor="end">Accuracy</text>
+      <text x="355" y="145" fill="#086859">Rare-cell F1 ↑</text>
+      <text x="765" y="145" fill="#93430d">Controls assigned ↓</text>
+    </g>
+    <g font-size="16" fill="#52666a">
+      <text x="39" y="171">Supported cells</text>
+      <text x="300" y="171" text-anchor="end">Exact calls</text>
+      <text x="355" y="171">0</text>
+      <text x="490" y="171" text-anchor="middle">0.5</text>
+      <text x="625" y="171" text-anchor="end">1</text>
+      <text x="765" y="171">0%</text>
+      <text x="872" y="171" text-anchor="middle">25%</text>
+      <text x="979" y="171" text-anchor="end">50%</text>
+    </g>
+    <g fill="none">
+      <path stroke="#d8e1dc" stroke-dasharray="3 4" d="M490 183V432 M872 183V432"/>
+      <path stroke="#e1e8e4" stroke-width="11" d="M355 214h270 M355 279h270 M355 344h270 M355 409h270 M765 214h214 M765 279h214 M765 344h214 M765 409h214"/>
+      <path stroke="#dfe6e2" d="M39 247H1081 M39 312H1081 M39 377H1081"/>
+    </g>
+    <!-- Rare F1 uses 270 units per 1.0. Control rates use 214 units per 50 percentage points. -->
+    <g fill="#086859">
+      <rect x="355" y="206" width="247.765" height="16"/>
+      <rect x="355" y="271" width="246.713" height="16"/>
+      <rect x="355" y="336" width="215.774" height="16"/>
+      <rect x="355" y="401" width="84.696" height="16"/>
+    </g>
+    <g fill="#b75d22">
+      <rect x="765" y="206" width="2.140" height="16"/>
+      <rect x="765" y="271" width="178.255" height="16"/>
+      <rect x="765" y="336" width="16.345" height="16"/>
+      <rect x="765" y="401" width="91.099" height="16"/>
+    </g>
+    <g font-size="22" font-weight="bold">
+      <text x="39" y="212">Sur</text>
+      <text x="39" y="277">Farnsworth</text>
+      <text x="39" y="342">Kukreja</text>
+      <text x="39" y="407">Zebrahub</text>
+    </g>
+    <g font-size="16" fill="#52666a">
+      <text x="39" y="233">982 cells</text>
+      <text x="39" y="298">5,156 cells</text>
+      <text x="39" y="363">3,877 cells</text>
+      <text x="39" y="428">1,995 cells</text>
+    </g>
+    <g font-size="22" style="font-variant-numeric:tabular-nums">
+      <text text-anchor="end" x="300" y="221">81.87%</text>
+      <text text-anchor="end" x="300" y="286">89.37%</text>
+      <text text-anchor="end" x="300" y="351">85.32%</text>
+      <text text-anchor="end" x="300" y="416">85.16%</text>
+      <g fill="#086859" font-weight="bold">
+        <text text-anchor="end" x="715" y="221">0.9176</text>
+        <text text-anchor="end" x="715" y="286">0.9138</text>
+        <text text-anchor="end" x="715" y="351">0.7992</text>
+        <text text-anchor="end" x="715" y="416">0.3137</text>
+      </g>
+      <g fill="#93430d" font-weight="bold">
+        <text text-anchor="end" x="1081" y="212">0.50%</text>
+        <text text-anchor="end" x="1081" y="277">41.65%</text>
+        <text text-anchor="end" x="1081" y="342">3.82%</text>
+        <text text-anchor="end" x="1081" y="407">21.28%</text>
+      </g>
+      <g font-size="16" fill="#52666a">
+        <text text-anchor="end" x="1081" y="233">1 / 200</text>
+        <text text-anchor="end" x="1081" y="298">379 / 910</text>
+        <text text-anchor="end" x="1081" y="363">27 / 707</text>
+        <text text-anchor="end" x="1081" y="428">222 / 1,043</text>
+      </g>
+    </g>
+    <text x="39" y="483" font-size="18" fill="#40565a">Controls belong to unsupported types. A type or family prediction on one of these cells counts as an error.</text>
+  </g>
+</svg>

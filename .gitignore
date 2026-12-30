@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.h5*
+*.loom
+*.rds
+*.fastq*
+*.mtx*
+*.tsv*
+*.csv
+!classifier/example/*.mtx
+!classifier/example/*.csv
+!classifier/example/*.tsv
+!research/per-type.csv

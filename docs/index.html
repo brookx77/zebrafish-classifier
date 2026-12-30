@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafbf8">
+<meta name="description" content="Predict zebrafish cell types from whole-embryo single-cell RNA counts at 24 hpf. Try a synthetic example or run your own 10x files locally in your browser.">
+<meta name="referrer" content="no-referrer">
+<title>Zebrafish cell classifier · Hill Research</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 8.5V6A2 2 0 0 1 4.5 4H9l2 2h8a2 2 0 0 1 2 2v1.5M4 20h14a2 2 0 0 0 2-1.6l1.5-7a1.5 1.5 0 0 0-1.5-1.9H7a2 2 0 0 0-2 1.6L3 19M2.5 8.5v10A1.5 1.5 0 0 0 4 20"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 21V5C9 3 5 3 2 4v15c3-1 7-1 10 2Zm0 0c3-3 7-3 10-2V4c-3-1-7-1-10 1"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 5a1 1 0 0 1 1.5-1L20 11a1 1 0 0 1 0 2L7.5 20A1 1 0 0 1 6 19Z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+</svg>
+<a class="skip" href="#analysis">Skip to classifier</a>
+<header><div class="wrap head">
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">Hill Research</a>
+<nav id="nav" aria-label="Main">
+<a href="#analysis">Classifier</a><a href="#evidence">Benchmarks</a><a href="#guide">User guide</a><a href="https://github.com/brookx77/zebrafish-classifier" rel="noreferrer" target="_blank">GitHub <svg><use href="#external"/></svg></a>
+</nav>
+<button class="button light small" id="download-open"><svg><use href="#download"/></svg>Download</button>
+<button class="mob" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false" id="menutoggle"><svg><use href="#menu"/></svg></button>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+<div class="copy">
+<div class="eyeline"><span class="dot"></span> Research preview <span class="slash">/</span> v0.24 Compact</div>
+<h1>Zebrafish cell classifier</h1>
+<p>Identify 14 cell types from single-cell RNA sequencing data in zebrafish embryos at 24 hours post-fertilization.</p>
+</div>
+<figure class="specimen">
+<div class="mesh"></div><img src="assets/zebrafish.webp" width="1320" height="440" alt="Illustration of an adult zebrafish with dark horizontal stripes" fetchpriority="high">
+<figcaption><span>Danio rerio</span></figcaption>
+</figure>
+</section>
+<div class="wrap">
+<section id="analysis" class="work" aria-label="Cell classification">
+<div id="start">
+<div class="block files">
+<div class="title"><h2>Classify your data</h2><span class="private"><svg><use href="#lock"/></svg>Runs locally</span></div>
+<p>Use raw 10x Gene Expression files from one whole-embryo sample.</p>
+<div id="drop" class="drop">
+<input type="file" multiple id="upload-input" name="counts" hidden aria-label="Choose 10x files" accept=".mtx,.tsv,.gz">
+<div class="intro" id="empty"><span class="glyph"><svg><use href="#upload"/></svg></span><b>Drop your 3 files here</b>
+<span class="filenames">matrix.mtx &nbsp;·&nbsp; features.tsv &nbsp;·&nbsp; barcodes.tsv</span></div>
+<ul id="chosen" hidden></ul>
+<div class="actions"><button class="button" id="choose"><svg><use href="#folder"/></svg><span>Choose files</span></button>
+<button class="button" id="run" hidden>Classify cells <svg><use href="#arrow"/></svg></button></div>
+</div>
+<div class="meta"><span>Plain text or .gz</span><a href="#inputs">File requirements <svg><use href="#right"/></svg></a></div>
+</div>
+<div class="block demos">
+<h2>Try an example</h2>
+<p>Explore the results with synthetic RNA counts.</p>
+<button class="sample" data-example="starter">
+<svg class="cellmark" aria-hidden="true" viewBox="0 0 56 56"><g fill="#ace2ce" stroke="#288673" stroke-width="1.2"><circle cx="28" cy="14" r="9"/><circle cx="16" cy="32" r="10"/><circle cx="39" cy="34" r="11"/></g><g fill="#217967" stroke="none"><circle cx="29" cy="13" r="3.4"/><circle cx="14" cy="31" r="3"/><circle cx="41" cy="35" r="4"/></g></svg>
+<span><strong>Quick start</strong><small>5 cells · Includes uncertain calls</small></span><span class="play"><svg><use href="#play"/></svg></span></button>
+<button class="sample" data-example="survey">
+<svg class="cellmark" aria-hidden="true" viewBox="0 0 56 56"><g id="dots"></g></svg>
+<span><strong>Cell type panel</strong><small>14 cells · All supported types</small></span><span class="play"><svg><use href="#play"/></svg></span></button>
+<div class="local"><svg><use href="#lock"/></svg><span>Files stay in this browser. You can save predictions as a CSV.</span></div>
+</div>
+</div>
+<div id="load" hidden role="status"><div id="load-label">Reading data…</div><progress max="1" value="0"></progress><button class="button light" id="cancel">Cancel</button></div>
+<div id="failure" role="alert" hidden></div>
+<div id="results" hidden>
+<div class="result-head"><div><div class="eyeline" id="source-name"></div><h2 tabindex="-1" id="rtitle">Classification results</h2></div>
+<div class="actions"><button class="button light" id="reset">New analysis</button><button class="button" id="export"><svg><use href="#download"/></svg>Export CSV</button></div></div>
+<div id="stats"></div>
+<div class="spectrum" aria-hidden="true"></div>
+<div id="legend"></div><div id="warning"></div>
+<div class="tools"><input id="search" type="search" name="query" aria-label="Search by barcode or cell type" autocomplete="off" spellcheck="false" placeholder="Find barcode or cell type…"><select id="category" aria-label="Filter by prediction"><option value="">All results</option><option value="assigned">Specific type</option><option value="flag">Review flagged</option><option value="other">No specific type</option><option value="low_quality">Low quality</option></select></div>
+<div class="tablebox"><table id="calls"><thead><tr><th>Barcode</th><th>Predicted type</th><th>Genes</th><th>Review</th><th><span class="sr">Details</span></th></tr></thead><tbody id="records"></tbody></table></div>
+<div class="page"><span id="range" aria-live="polite"></span><div class="actions"><button id="prev" class="light button small">Previous</button><button id="next" class="light button small">Next</button></div></div>
+<p class="hint">Select a barcode for the baseline call, quality checks and review flags. CSV export includes every cell.</p>
+</div>
+</section>
+<noscript>Enable JavaScript to run the classifier or use the <a href="downloads/Hill-Research-024.zip">Python version</a>.</noscript>
+<section class="bench" id="evidence">
+<div class="section-head"><h2>Model performance</h2><span>Four development studies · v0.24 Compact</span></div>
+<div class="numbers">
+<div><b>86.75%</b><span>Supported accuracy</span></div><div><b>0.812</b><span>Macro F1</span></div><div><b>0.736</b><span>Rare-cell F1</span></div><div><b>21.99%</b><span>Unfamiliar cells assigned</span></div>
+</div>
+<details id="results-guide"><summary>Study breakdown &amp; limitations</summary>
+<p>Each study was excluded when fitting the model evaluated on that study. The four studies informed development. Performance on a new laboratory remains unknown.</p>
+<div class="tablebox"><table><thead><tr><th>Study</th><th>Accuracy</th><th>Rare F1</th><th>Controls assigned</th></tr></thead>
+<tbody><tr><td>Sur</td><td>81.87%</td><td>0.9176</td><td>1 of 200</td></tr><tr><td>Farnsworth</td><td>89.37%</td><td>0.9138</td><td>379 of 910</td></tr><tr><td>Kukreja</td><td>85.32%</td><td>0.7992</td><td>27 of 707</td></tr><tr><td>Lange / Zebrahub</td><td>85.16%</td><td>0.3137</td><td>222 of 1,043</td></tr></tbody></table></div>
+<p>The procedure matched 10,419 of 12,010 supported reference labels, counting missing exact calls as misses. Macro F1 weights each represented type equally within each study and then averages the studies. Rare F1 uses eight prespecified types. Only 12 of the 14 classes had positive examples on these panels. Of 2,860 controls outside the label set, 629 received a type or group. A lower rate is better. Researchers should review every call.</p>
+</details>
+</section>
+<section class="guide" id="guide">
+<div class="section-head"><h2>User guide</h2><a class="inline" href="https://github.com/brookx77/zebrafish-classifier#how-it-works" target="_blank" rel="noreferrer">Methods on GitHub <svg><use href="#external"/></svg></a></div>
+<details id="inputs"><summary>Which files can I use?</summary>
+<p>Use a single untreated, wild-type, unsorted whole-embryo zebrafish 10x whole-cell RNA library at 24 hours after fertilization. Keep reserved evaluation cohorts separate. Avoid dissected tissue, nuclei, other ages and perturbed embryos.</p>
+<ul><li><b>matrix.mtx</b> — Matrix Market integer coordinates, genes in rows and cells in columns. Keep all raw RNA counts.</li><li><b>features.tsv</b> — One unique zebrafish Ensembl gene ID per line. The optional second and third columns are the symbol and Gene Expression.</li><li><b>barcodes.tsv</b> — One unique cell barcode per line, in matrix order. No header rows.</li></ul>
+<p>Plain and gzipped files work. The limit per library is 100,000 cells, 100,000 features and 20 million stored entries. Available memory can reduce these limits. Use the Python download for larger jobs within those limits.</p>
+<p>Download the synthetic <a href="downloads/starter-10x.zip" download>quick start</a> or <a href="downloads/survey-10x.zip" download>cell type panel</a> to try the input format. Unzip and select all three files.</p></details>
+<details><summary>How does the classifier decide?</summary><p>The model normalizes counts using each cell’s total RNA, then scores nine broad groups and 14 cell types with logistic regression. Similarity to group averages and specialist checks can change or withhold calls. A cell needs at least 300 detected genes. The assay must measure at least 837 of 881 core genes. Partial panels retain the baseline alone. Separate hatching-gland checks require three additional genes. An undetected gene and an unmeasured gene are different.</p></details>
+<details><summary>Which cell types are supported?</summary><p>Epidermal cell, periderm, epidermal ionocyte, erythrocyte, neutrophil, neural progenitor, neuron, neural crest, muscle, lens cell, notochord, pigment cell, retinal pigment epithelium and pharyngeal endoderm. The pigment and muscle labels are broad. A call alone cannot establish a melanoblast subtype or muscle location.</p></details>
+<details><summary>How do I interpret the output?</summary><p>Each barcode has a compact prediction, a v0.14 baseline, a quality status and review flags. N/A means the specialist review was unavailable. A blank exact prediction signals uncertainty, low quality or a specialist deferral. A broad group can still be present. Flags identify results worth inspecting and do not provide a probability. The examples use synthetic counts and exercise the software only.</p></details>
+<details><summary>Where does my data go?</summary><p>The browser reads the selected files into memory and runs the model on your device. The site loads software, the model and example files from the host. It sends no counts or barcodes back. Refresh to discard results held in memory. Treat your exported CSV as private. For a network-free session, use the offline download.</p></details>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><span>Hill Research &nbsp;/&nbsp; Zebrafish cell classifier</span><span>Research preview · Independent validation pending</span></div></footer>
+<dialog id="downloads" aria-labelledby="download-title"><div class="title"><h2 id="download-title">Download classifier</h2><button class="icon-btn" aria-label="Close downloads" data-close><svg><use href="#close"/></svg></button></div>
+<p>Run the model locally without an account or network connection.</p>
+<a class="package" id="browser-download" href="downloads/Hill-Offline-Web.zip" download><svg><use href="#download"/></svg><span>Offline website<small>Unzip and open index.html in a modern browser.</small></span></a>
+<a class="package" href="downloads/Hill-Research-024.zip" download><svg><use href="#download"/></svg><span>Python classifier<small>Python 3.10+ · Standard library · Includes example</small></span></a>
+</dialog>
+<dialog id="cell" aria-labelledby="cell-title"><div class="title"><h2 id="cell-title">Cell details</h2><button class="icon-btn" aria-label="Close details" data-close><svg><use href="#close"/></svg></button></div><div id="cell-info"></div></dialog>
+<script src="app.js" defer></script>
+</body>
+</html>
