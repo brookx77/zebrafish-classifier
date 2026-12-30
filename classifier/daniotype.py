@@ -1,4 +1,4 @@
-"""Hill Research 0.24 compact. Local, standard-library inference on raw zebrafish 10x RNA."""
+"""DanioType 0.24 compact. Local, standard-library inference on raw zebrafish 10x RNA."""
 import argparse
 from array import array
 import csv

@@ -1,5 +1,5 @@
 'use strict';
-if(!self.HillEngine) importScripts('engine.js','matrix.js');
+if(!self.DanioTypeEngine) importScripts('engine.js','matrix.js');
 const names=['matrix.mtx','features.tsv','barcodes.tsv'];
 const fields=['matrix','features','barcodes'];
 const prog=(text,p)=>postMessage({type:'progress',text,p});
@@ -27,10 +27,10 @@ onmessage=async({data})=>{
      const raw=data.fixture||await (await resource('examples/'+data.example+'.json')).json();
      files=Object.fromEntries(fields.map((k,i)=>[k,new File([raw[names[i]]],names[i])]));
    }
-   HillEngine.checkSource(model,data.sample,Object.values(files).map(f=>f.name));
-   const input=await HillMatrix.read(files,(text,p)=>prog(text,.08+.4*p));
-   const clf=HillEngine.create(model,input.featureIds), count=input.barcodes.length;
-   const headers=HillEngine.columns, rows=[];
+   DanioTypeEngine.checkSource(model,data.sample,Object.values(files).map(f=>f.name));
+   const input=await DanioTypeMatrix.read(files,(text,p)=>prog(text,.08+.4*p));
+   const clf=DanioTypeEngine.create(model,input.featureIds), count=input.barcodes.length;
+   const headers=DanioTypeEngine.columns, rows=[];
    for(let i=0;i<count;i++){
      const {indices,values}=input.column(i);
      const out=clf.predict(indices,values);

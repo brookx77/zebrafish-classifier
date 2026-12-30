@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fafbf8">
 <meta name="description" content="Predict zebrafish cell types from whole-embryo single-cell RNA counts at 24 hpf. Try a synthetic example or run your own 10x files locally in your browser.">
 <meta name="referrer" content="no-referrer">
-<title>Zebrafish cell classifier · Hill Research</title>
+<title>DanioType · Zebrafish cell classifier</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -27,9 +27,9 @@
 </svg>
 <a class="skip" href="#analysis">Skip to classifier</a>
 <header><div class="wrap head">
-<a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">Hill Research</a>
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">DanioType</a>
 <nav id="nav" aria-label="Main">
-<a href="#analysis">Classifier</a><a href="#evidence">Benchmarks</a><a href="#guide">User guide</a><a href="https://github.com/brookx77/zebrafish-classifier" rel="noreferrer" target="_blank">GitHub <svg><use href="#external"/></svg></a>
+<a href="#analysis">Classifier</a><a href="#evidence">Benchmarks</a><a href="research.html">v0.29 research</a><a href="#guide">User guide</a><a href="https://github.com/brookx77/zebrafish-classifier" rel="noreferrer" target="_blank">GitHub <svg><use href="#external"/></svg></a>
 </nav>
 <button class="button light small" id="download-open"><svg><use href="#download"/></svg>Download</button>
 <button class="mob" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false" id="menutoggle"><svg><use href="#menu"/></svg></button>
@@ -88,7 +88,7 @@
 <p class="hint">Select a barcode for the baseline call, quality checks and review flags. CSV export includes every cell.</p>
 </div>
 </section>
-<noscript>Enable JavaScript to run the classifier or use the <a href="downloads/Hill-Research-024.zip">Python version</a>.</noscript>
+<noscript>Enable JavaScript to run the classifier or use the <a href="downloads/DanioType-Python-024.zip">Python version</a>.</noscript>
 <section class="bench" id="evidence">
 <div class="section-head"><h2>Model performance</h2><span>Four development studies · v0.24 Compact</span></div>
 <div class="numbers">
@@ -100,6 +100,12 @@
 <tbody><tr><td>Sur</td><td>81.87%</td><td>0.9176</td><td>1 of 200</td></tr><tr><td>Farnsworth</td><td>89.37%</td><td>0.9138</td><td>379 of 910</td></tr><tr><td>Kukreja</td><td>85.32%</td><td>0.7992</td><td>27 of 707</td></tr><tr><td>Lange / Zebrahub</td><td>85.16%</td><td>0.3137</td><td>222 of 1,043</td></tr></tbody></table></div>
 <p>The procedure matched 10,419 of 12,010 supported reference labels, counting missing exact calls as misses. Macro F1 weights each represented type equally within each study and then averages the studies. Rare F1 uses eight prespecified types. Only 12 of the 14 classes had positive examples on these panels. Of 2,860 controls outside the label set, 629 received a type or group. A lower rate is better. Researchers should review every call.</p>
 </details>
+</section>
+<section class="versions" id="versions" aria-labelledby="vtitle">
+<div><h2 id="vtitle">Why does the app run v0.24?</h2>
+<p>v0.24 Compact uses fitted weights and group averages, so it can run entirely on your device. The newer v0.29 research model also compares cells with individual reference profiles. Those profiles are excluded from public downloads.</p>
+<p>Explore the v0.29 results by study and cell type. Predictions from this page and both downloads use v0.24 Compact.</p></div>
+<a class="button light small" href="research.html">Explore v0.29 results <svg><use href="#arrow"/></svg></a>
 </section>
 <section class="guide" id="guide">
 <div class="section-head"><h2>User guide</h2><a class="inline" href="https://github.com/brookx77/zebrafish-classifier#how-it-works" target="_blank" rel="noreferrer">Methods on GitHub <svg><use href="#external"/></svg></a></div>
@@ -115,11 +121,11 @@
 </section>
 </div>
 </main>
-<footer><div class="wrap"><span>Hill Research &nbsp;/&nbsp; Zebrafish cell classifier</span><span>Research preview · Independent validation pending</span></div></footer>
+<footer><div class="wrap"><span>DanioType &nbsp;/&nbsp; Zebrafish cell classifier</span><span>Research preview · Independent validation pending</span></div></footer>
 <dialog id="downloads" aria-labelledby="download-title"><div class="title"><h2 id="download-title">Download classifier</h2><button class="icon-btn" aria-label="Close downloads" data-close><svg><use href="#close"/></svg></button></div>
-<p>Run the model locally without an account or network connection.</p>
-<a class="package" id="browser-download" href="downloads/Hill-Offline-Web.zip" download><svg><use href="#download"/></svg><span>Offline website<small>Unzip and open index.html in a modern browser.</small></span></a>
-<a class="package" href="downloads/Hill-Research-024.zip" download><svg><use href="#download"/></svg><span>Python classifier<small>Python 3.10+ · Standard library · Includes example</small></span></a>
+<p>Run v0.24 Compact locally without an account or network connection.</p>
+<a class="package" id="browser-download" href="downloads/DanioType-Offline-Web.zip" download><svg><use href="#download"/></svg><span>Offline website<small>Unzip and open index.html in a modern browser.</small></span></a>
+<a class="package" href="downloads/DanioType-Python-024.zip" download><svg><use href="#download"/></svg><span>Python classifier<small>Python 3.10+ · Standard library · Includes example</small></span></a>
 </dialog>
 <dialog id="cell" aria-labelledby="cell-title"><div class="title"><h2 id="cell-title">Cell details</h2><button class="icon-btn" aria-label="Close details" data-close><svg><use href="#close"/></svg></button></div><div id="cell-info"></div></dialog>
 <script src="app.js" defer></script>

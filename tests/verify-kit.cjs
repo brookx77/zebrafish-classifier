@@ -24,7 +24,7 @@ const context = vm.createContext({
 for (const name of ["matrix.js","engine.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root,"docs",name),"utf8"),context,{filename:name});
 }
-const {HillMatrix, HillEngine} = context;
+const {DanioTypeMatrix, DanioTypeEngine} = context;
 
 function asFile(name, contents) {
   const blob = new Blob([contents]);
@@ -38,24 +38,24 @@ async function classify(edits={}, gzip=false) {
     files[key] = text instanceof Blob ? text :
       asFile(name + (gzip ? ".gz" : ""), gzip ? gzipSync(text) : text);
   }
-  HillEngine.checkSource(model,"synthetic",Object.values(files).map(file=>file.name));
-  const {featureIds,barcodes,column} = await HillMatrix.read(files);
-  const engine = HillEngine.create(model,featureIds);
+  DanioTypeEngine.checkSource(model,"synthetic",Object.values(files).map(file=>file.name));
+  const {featureIds,barcodes,column} = await DanioTypeMatrix.read(files);
+  const engine = DanioTypeEngine.create(model,featureIds);
   return Array.from(barcodes,(barcode,i)=>{
     const {indices,values}=column(i);
     return {sample_id:"synthetic",barcode,...engine.predict(indices,values)};
   });
 }
 function csv(rows) {
-  const keys=HillEngine.columns;
+  const keys=DanioTypeEngine.columns;
   return [keys.join(","),...rows.map(row=>keys.map(key=>row[key]).join(","))].join("\n");
 }
 async function test() {
-  const scratch=fs.mkdtempSync(path.join(os.tmpdir(),"hill-check-"));
+  const scratch=fs.mkdtempSync(path.join(os.tmpdir(),"daniotype-check-"));
   try {
     const out=path.join(scratch,"demo.csv");
     execFileSync(process.env.PYTHON || (process.platform==="win32"?"python":"python3"),
-      ["-I","-B","-S",path.join(kit,"hill.py"),"--demo","--csv",out],{cwd:scratch});
+      ["-I","-B","-S",path.join(kit,"daniotype.py"),"--demo","--csv",out],{cwd:scratch});
     assert.equal(fs.readFileSync(out,"utf8").trimEnd().replaceAll("\r\n","\n"),expected);
   } finally { fs.rmSync(scratch,{recursive:true,force:true}); }
 

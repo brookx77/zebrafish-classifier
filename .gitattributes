@@ -1,5 +1,5 @@
 classifier/example/* -text
-classifier/hill.py -text
+classifier/daniotype.py -text
 classifier/README.md -text
 classifier/SHA256SUMS -text
 *.zip binary

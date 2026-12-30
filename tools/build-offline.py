@@ -9,8 +9,8 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 
-NAME = "Hill-Offline-Web"
-DOWNLOADS = ("Hill-Research-024.zip", "starter-10x.zip", "survey-10x.zip")
+NAME = "DanioType-Offline-Web"
+DOWNLOADS = ("DanioType-Python-024.zip", "starter-10x.zip", "survey-10x.zip", "DanioType-v0.29-Source.zip")
 
 
 def render(docs):
@@ -45,7 +45,7 @@ def render(docs):
     # The HTML parser processes script end tags even inside JavaScript strings.
     payload = json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
     app = re.sub(r"<(?=/?script\b|!--)", lambda _: r"\x3c", source("app.js"), flags=re.I)
-    scripts = f"<script>window.HILL_OFFLINE={payload};</script>\n<script>\n{app}\n</script>"
+    scripts = f"<script>window.DANIOTYPE_OFFLINE={payload};</script>\n<script>\n{app}\n</script>"
     return html.replace(app_tag, scripts).encode("utf-8")
 
 
@@ -57,6 +57,7 @@ def build(docs):
         path = Path(tmp) / target.name
         with ZipFile(path, "w") as archive:
             archive.writestr(ZipInfo(f"{NAME}/index.html"), render(docs), ZIP_DEFLATED)
+            archive.writestr(ZipInfo(f"{NAME}/research.html"), (docs / "research.html").read_bytes(), ZIP_DEFLATED)
             for name in DOWNLOADS:
                 archive.writestr(ZipInfo(f"{NAME}/downloads/{name}"),
                                  (downloads / name).read_bytes(), ZIP_STORED)

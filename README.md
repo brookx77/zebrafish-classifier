@@ -1,13 +1,22 @@
-# Zebrafish cell classifier
+# DanioType · Zebrafish cell classifier
 
-**[Open the interactive classifier →](https://brookx77.github.io/zebrafish-classifier/)** &nbsp; · &nbsp; [Download the offline website](https://brookx77.github.io/zebrafish-classifier/downloads/Hill-Offline-Web.zip) &nbsp; · &nbsp; [Download the Python classifier](https://brookx77.github.io/zebrafish-classifier/downloads/Hill-Research-024.zip)
+**[Open the interactive classifier →](https://brookx77.github.io/zebrafish-classifier/)** &nbsp; · &nbsp; [Download the offline website](https://brookx77.github.io/zebrafish-classifier/downloads/DanioType-Offline-Web.zip) &nbsp; · &nbsp; [Download the Python classifier](https://brookx77.github.io/zebrafish-classifier/downloads/DanioType-Python-024.zip)
 
-Hill Research v0.24 compact predicts 14 broad cell types from single-cell RNA counts. It is designed for untreated, wild-type, unsorted whole zebrafish embryos at **24 hours post-fertilization**. Each barcode gets a prediction or a reason the model withheld one, plus flags for review.
+DanioType v0.24 compact predicts 14 broad cell types from single-cell RNA counts. It is designed for untreated, wild-type, unsorted whole zebrafish embryos at **24 hours post-fertilization**. Each barcode gets a prediction or a reason the model withheld one, plus flags for review.
 
 **Research preview.** Independent validation is pending. In retrospective testing, the model gave a type or family to 21.99% of cells outside its vocabulary. Review predictions before using them for biological analysis.
 
 <a href="https://brookx77.github.io/zebrafish-classifier/"><img src="media/landing.png" width="49%" alt="Open the classifier to choose a 10x library or try a synthetic example"></a>
 <a href="media/results.png"><img src="media/results.png" width="49%" alt="Expand a screenshot of per-cell predictions and review flags"></a>
+
+## Which version am I using?
+
+| Version | Access | Supported accuracy | Macro F1 | Rare-cell F1 | Unfamiliar cells assigned |
+|---|---|---:|---:|---:|---:|
+| v0.24 Compact | [Run in your browser](https://brookx77.github.io/zebrafish-classifier/) or offline | 86.75% | 0.8116 | 0.7361 | 21.99% |
+| v0.29 research | [Explore recorded results](https://brookx77.github.io/zebrafish-classifier/research.html) | 90.12% | 0.8314 | 0.7477 | 11.19% |
+
+Both rows summarize the same four development studies. v0.29 compares some inputs with individual reference profiles. We keep those profiles out of the public release. **All live predictions and both classifier downloads use v0.24 Compact.**
 
 ## Try it without a dataset
 
@@ -29,7 +38,7 @@ Drop all three files from **one 10x whole-cell Gene Expression library** into th
 
 The limits per library are 100,000 cells, 100,000 features and 20 million stored entries. Browser memory may impose lower limits. Other developmental stages, sorted tissues, perturbed embryos and single nuclei are outside the intended scope.
 
-**Privacy.** The browser loads the application and model from the host and processes your files on your device. Counts and barcodes stay local. The exported CSV contains your barcodes. For a network-free session, unzip the [offline website](https://brookx77.github.io/zebrafish-classifier/downloads/Hill-Offline-Web.zip) and open `index.html`.
+**Privacy.** The browser loads the application and model from the host and processes your files on your device. Counts and barcodes stay local. The exported CSV contains your barcodes. For a network-free session, unzip the [offline website](https://brookx77.github.io/zebrafish-classifier/downloads/DanioType-Offline-Web.zip) and open `index.html`.
 
 ## How it works
 
@@ -75,11 +84,11 @@ See the [model and data sources](MODEL.md) for the rare group, reference studies
 
 ## Run with Python
 
-Use Python 3.10 or newer. The classifier needs only the standard library. In this repository, open `classifier/`. For the [Python ZIP](https://brookx77.github.io/zebrafish-classifier/downloads/Hill-Research-024.zip), extract it and open the folder containing `hill.py`.
+Use Python 3.10 or newer. The classifier needs only the standard library. In this repository, open `classifier/`. For the [Python ZIP](https://brookx77.github.io/zebrafish-classifier/downloads/DanioType-Python-024.zip), extract it and open the folder containing `daniotype.py`.
 
 ```sh
-python3 -I -S hill.py --demo --csv demo.csv
-python3 -I -S hill.py --whole-24h matrix.mtx features.tsv barcodes.tsv --sample embryo1 --csv predictions.csv
+python3 -I -S daniotype.py --demo --csv demo.csv
+python3 -I -S daniotype.py --whole-24h matrix.mtx features.tsv barcodes.tsv --sample embryo1 --csv predictions.csv
 ```
 
 Use a fresh output filename each time. On Windows, replace `python3` with `py -3`. The [Python guide](classifier/README.md) explains the CSV columns. Compare the demo with [the expected output](classifier/example/expected.csv).
@@ -88,10 +97,13 @@ Use a fresh output filename each time. On Windows, replace `python3` with `py -3
 
 From the repository root, run `node tests/verify-kit.cjs` with Node.js 20+ and Python 3.10+. The checks compare Python and JavaScript results on the synthetic example and exercise compressed files, gene matching and malformed inputs. The [browser source](docs/) and [Python implementation](classifier/) are included for inspection.
 
-Check the [SHA-256 sums for all four downloads](docs/downloads/SHA256SUMS). Run `python3 tools/build-offline.py` to rebuild the offline web bundle from the files in `docs/`.
+Check the [SHA-256 sums for all five downloads](docs/downloads/SHA256SUMS). Run `python3 tools/build-downloads.py` to rebuild both runnable packages and update the checksums.
 
 ## Results and research drafts
 
+[![Explore v0.29 results by study and cell type](media/research.png)](https://brookx77.github.io/zebrafish-classifier/research.html)
+
+- [Inspect the v0.29 decision logic](https://brookx77.github.io/zebrafish-classifier/downloads/DanioType-v0.29-Source.zip). This ZIP includes the top-level prediction module, selected source excerpts and synthetic format checks. It excludes the fitted resources and cannot run predictions.
 - [Cell-type scores by study](research/per-type.csv) lists the baseline and compact model counts, precision, recall and F1. Blank metrics are undefined. Pooled class scores combine counts across studies. The headline macro F1 instead averages study scores.
 - The [manuscript draft](research/manuscript.pdf) and [research poster](research/poster.pdf) describe **v0.29**, a separate model that relies on individual reference profiles. This public release excludes those profiles. The [research notes](research/) explain which results apply to each version.
 

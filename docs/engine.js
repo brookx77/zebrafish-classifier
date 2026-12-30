@@ -1,4 +1,4 @@
-/* Offline inference for the Hill 0.24 compact model. No network or storage.
+/* Offline inference for the DanioType 0.24 compact model. No network or storage.
  * Input gene IDs are version-stripped zebrafish Ensembl IDs. The full RNA
  * library, including genes outside the panel, determines depth and quality.
  */
@@ -166,7 +166,7 @@
   function create(model, featureIds) {
     if (typeof model === "string") model = JSON.parse(model);
     if (!model || model.version !== VERSION || model.hierarchy?.ids?.length !== 881) {
-      throw Error("Expected Hill 0.24 compact model.");
+      throw Error("Expected DanioType 0.24 compact model.");
     }
     const h = model.hierarchy;
     const features = new Set(featureIds);
@@ -263,5 +263,5 @@
     return Object.freeze({ predict, columns, matches, hasMarkers, version:VERSION });
   }
 
-  globalThis.HillEngine = Object.freeze({ create, checkSource, columns, version:VERSION });
+  globalThis.DanioTypeEngine = Object.freeze({ create, checkSource, columns, version:VERSION });
 })();

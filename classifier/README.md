@@ -1,4 +1,4 @@
-# Hill Research 0.24 compact
+# DanioType 0.24 compact
 
 Run the zebrafish cell classifier locally with Python 3.10 or newer. The ZIP includes the program, fitted weights, a synthetic 10x example and its expected output. It uses only the Python standard library and makes no network requests. No installation, account or reference cache is needed.
 
@@ -6,10 +6,10 @@ Run the zebrafish cell classifier locally with Python 3.10 or newer. The ZIP inc
 
 ## Try the five artificial profiles
 
-Extract `Hill-Research-024.zip`, open the extracted folder in a terminal and run
+Extract `DanioType-Python-024.zip`, open the extracted folder in a terminal and run
 
 ```sh
-python3 -I -S hill.py --demo --csv demo.csv
+python3 -I -S daniotype.py --demo --csv demo.csv
 ```
 
 On Windows, use `py -3` in place of `python3`. Choose a fresh output name each time. The first three experimental calls should be epidermal cell, muscle and pigment cell. The fourth profile tests a hatching-gland warning and deferral. The fifth tests low-quality handling. Compare the output with `example/expected.csv`. The example uses invented counts based on class averages and artificial background genes. It tests the software and provides no evidence of accuracy.
@@ -19,7 +19,7 @@ On Windows, use `py -3` in place of `python3`. Choose a fresh output name each t
 Run from the same folder. Replace the example paths with your own three files, in matrix, features and barcodes order.
 
 ```sh
-python3 -I -S hill.py --whole-24h example/matrix.mtx example/features.tsv example/barcodes.tsv --sample trial1 --csv trial1.csv
+python3 -I -S daniotype.py --whole-24h example/matrix.mtx example/features.tsv example/barcodes.tsv --sample trial1 --csv trial1.csv
 ```
 
 - Supply raw, whole-transcriptome 10x Gene Expression counts, plain or gzipped. The Matrix Market file must contain integer coordinates with genes in rows and cells in columns. Retain all RNA genes for normalization and quality checks.

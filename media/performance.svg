@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="508" viewBox="0 0 1120 508" role="img" aria-labelledby="title desc">
   <title id="title">Rare-cell F1 varied from 0.314 to 0.918 across four development studies</title>
-  <desc id="desc">Hill Research v0.24 compact retrospective study results, ordered by rare macro F1. Sur scored 81.87% accuracy, 0.9176 rare F1 and assigned 1 of 200 controls. Farnsworth scored 89.37%, 0.9138 and assigned 379 of 910. Kukreja scored 85.32%, 0.7992 and assigned 27 of 707. Zebrahub scored 85.16%, 0.3137 and assigned 222 of 1,043. Control assignments are errors.</desc>
+  <desc id="desc">DanioType v0.24 compact retrospective study results, ordered by rare macro F1. Sur scored 81.87% accuracy, 0.9176 rare F1 and assigned 1 of 200 controls. Farnsworth scored 89.37%, 0.9138 and assigned 379 of 910. Kukreja scored 85.32%, 0.7992 and assigned 27 of 707. Zebrahub scored 85.16%, 0.3137 and assigned 222 of 1,043. Control assignments are errors.</desc>
   <rect x="1" y="1" width="1118" height="506" rx="18" fill="#fafbf8" stroke="#d8e1dc" stroke-width="2"/>
   <g font-family="Arial, Helvetica, sans-serif" fill="#152e35">
     <circle cx="44" cy="37" r="5.5" fill="#086859"/>

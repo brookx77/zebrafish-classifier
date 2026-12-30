@@ -1,4 +1,4 @@
-/* Local 10x RNA reader for the Hill compact classifier. No uploads or dependencies. */
+/* Local 10x RNA reader for the DanioType compact classifier. No uploads or dependencies. */
 (() => {
   "use strict";
 
@@ -251,5 +251,5 @@
     onProgress("RNA counts ready", 1);
     return { featureIds, barcodes, column };
   }
-  globalThis.HillMatrix = Object.freeze({ read });
+  globalThis.DanioTypeMatrix = Object.freeze({ read });
 })();

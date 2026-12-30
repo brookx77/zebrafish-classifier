@@ -1,4 +1,4 @@
-# Hill Research v0.24 compact
+# DanioType v0.24 compact
 
 **Research preview for untreated, unselected whole zebrafish embryos at 24 hours post-fertilization.** Supply a whole-transcriptome 10x Gene Expression matrix of raw integer counts from whole cells. Review predictions alongside the sample context and expression data. The classifier can assign an unfamiliar cell a familiar label.
 

@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const offline = window.HILL_OFFLINE;
+const offline = window.DANIOTYPE_OFFLINE;
 const format = n => n.toLocaleString('en-US');
 const item = (tag, text, className) => {
   const el = document.createElement(tag);
@@ -223,7 +223,7 @@ $('export').onclick=()=>{
   for(const row of rows) chunks.push(headers.map(k=>escape(row[k])).join(',')+'\r\n');
   const link=item('a');
   link.href=URL.createObjectURL(new Blob(chunks,{type:'text/csv;charset=utf-8'}));
-  link.download='Hill-'+sample+'-predictions.csv';
+  link.download='DanioType-'+sample+'-predictions.csv';
   document.body.append(link); link.click(); link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
   exported=true;
